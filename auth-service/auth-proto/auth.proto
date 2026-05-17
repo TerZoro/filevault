@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package auth_service;
+
+option go_package = "filevault/auth-service/auth_proto";
+
+service AuthService {
+        rpc Register(RegisterRequest) returns (RegisterResponse) {}
+        rpc Login(LoginRequest) returns (LoginResponse) {}
+        rpc ValidateToken(ValidateRequest) returns (ValidateResponse) {}
+}
+
+message RegisterRequest {
+        string username = 1;
+        string email = 2;
+        string password = 3;
+        string firstName = 4;
+        string surName = 5;
+}
+
+message RegisterResponse {
+        string userID = 1;
+        string token = 2;
+}
+
+message LoginRequest {
+        string identifier = 1;    
+        string password = 2;
+}
+
+message LoginResponse {
+        string userID = 1;
+        string token = 2;
+}
+
+message ValidateRequest {
+        string token = 1;
+}
+
+message ValidateResponse {
+        bool isValid = 1;
+        string userID = 2;
+}

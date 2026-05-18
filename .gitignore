@@ -1,0 +1,12 @@
+# env ifiles
+**/.env
+
+# go binaries
+*.exe
+*.out
+
+# go build cache
+/vendor/
+
+# db
+*.db

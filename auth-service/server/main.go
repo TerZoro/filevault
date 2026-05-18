@@ -8,11 +8,13 @@ import (
 	"log"
 	"net"
 
+	db "filevault/auth-service/database"
+
 	"google.golang.org/grpc"
 )
 
 var (
-	port = flag.Int("port", 5050, "The auth-server port")
+	port = flag.Int("port", 8050, "The auth-server port")
 )
 
 type server struct {
@@ -40,6 +42,9 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to listen: %v", err)
 	}
+
+	db.Init("auth-service/server/.env")
+
 	s := grpc.NewServer()
 	pb.RegisterAuthServiceServer(s, &server{})
 	log.Printf("server listening at %v", lis.Addr())

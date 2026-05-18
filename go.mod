@@ -3,6 +3,8 @@ module filevault
 go 1.26.1
 
 require (
+	github.com/joho/godotenv v1.5.1
+	github.com/lib/pq v1.12.3
 	google.golang.org/grpc v1.81.1
 	google.golang.org/protobuf v1.36.11
 )
